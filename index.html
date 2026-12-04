@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Viajando con una gota: el ciclo del agua</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EAF6FA;--card:#fff;--ink:#17323D;--mut:#47636D;--pri:#0E6E8C;--pri-ink:#fff;--acc:#F2B632;--ok:#23794A;--bad:#B93A25;--line:#BFD9E2;--sky:#CDEBF5;--riv:#1B8DB0;--land:#5FA567;--earth:#8B6A4A;--sun:#F6B93B;--cloud:#fff;--rain:#1E5FBF;
+ color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F2229;--card:#16313B;--ink:#E7F3F7;--mut:#A5C0C9;--pri:#5CC1E0;--pri-ink:#0F2229;--line:#2B4C58;--sky:#1D4455;--riv:#2AA3C7;--land:#3F8A57;--earth:#5C4630;--cloud:#DCEAF0;--rain:#6DB4FF;--ok:#58C98A;--bad:#FF8E7A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F2229;--card:#16313B;--ink:#E7F3F7;--mut:#A5C0C9;--pri:#5CC1E0;--pri-ink:#0F2229;--line:#2B4C58;--sky:#1D4455;--riv:#2AA3C7;--land:#3F8A57;--earth:#5C4630;--cloud:#DCEAF0;--rain:#6DB4FF;--ok:#58C98A;--bad:#FF8E7A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 Nunito,"Segoe UI",system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:4px 2px 12px}
+header b{font:800 20px Baloo 2,"Trebuchet MS",sans-serif}
+header span{color:var(--mut);font-size:15px}
+.scene{border-radius:18px;overflow:hidden;border:2px solid var(--line);background:var(--sky)}
+.scene svg{display:block;width:100%;height:auto}
+.st{opacity:.2;transition:opacity .4s}
+.st line{stroke-width:6;stroke-linecap:round;stroke-dasharray:9 8}
+svg[data-s=all] .st,svg[data-s=ev] .ev,svg[data-s=co] .co,svg[data-s=pr] .pr,svg[data-s=es] .es,svg[data-s=in] .in{opacity:1}
+svg[data-s=all] .st line,svg[data-s=ev] .ev line,svg[data-s=co] .co line,svg[data-s=pr] .pr line,svg[data-s=es] .es line,svg[data-s=in] .in line{animation:flow .9s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-17}}
+.lbl{font:800 14px Nunito,sans-serif;paint-order:stroke;stroke-width:4px;stroke-linejoin:round}
+.bar{height:8px;background:var(--line);border-radius:8px;margin:14px 0 10px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--pri);transition:width .35s}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 22px 20px;min-height:250px}
+h1,h2{font:800 30px/1.15 Baloo 2,"Trebuchet MS",sans-serif;margin:0 0 10px}
+h2{font-size:27px}
+.card p{margin:0 0 14px;max-width:62ch}
+.think{border-left:6px solid var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--card));padding:10px 14px;border-radius:0 12px 12px 0;font-weight:700}
+ul.tips{padding-left:20px;margin:0 0 12px}
+ul.tips li{margin:4px 0}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:14px}
+button{font:800 17px Nunito,sans-serif;min-height:48px;padding:10px 20px;border-radius:14px;border:2px solid var(--pri);background:var(--card);color:var(--pri);cursor:pointer}
+button.main{background:var(--pri);color:var(--pri-ink)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.opts{display:grid;gap:10px;margin:12px 0}
+.opts button{text-align:left;font-weight:700}
+.opts button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ink)}
+.opts button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--card));color:var(--ink)}
+.fb{min-height:52px;font-weight:700}
+.seq{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{border-radius:999px;padding:8px 16px}
+.picked{color:var(--mut);margin:4px 0 8px}
+.score{font:800 44px Baloo 2,sans-serif;color:var(--pri)}
+@media (prefers-reduced-motion:reduce){.st line{animation:none!important}.bar i,.st{transition:none}}
+@media (max-width:480px){body{font-size:17px}h1{font-size:26px}.card{padding:18px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Viajando con una gota</b><span>Ciencia y Tecnología, 5.º grado</span></header>
+<div class="scene">
+<svg id="scene" viewBox="0 0 600 300" data-s="all" role="img" aria-label="Dibujo del ciclo del agua: el Sol, un río, una nube, una montaña y el suelo, con flechas que muestran cada etapa">
+<rect width="600" height="300" fill="var(--sky)"/>
+<circle cx="70" cy="58" r="30" fill="var(--sun)"/>
+<polygon points="330,235 430,105 500,185 545,140 600,205 600,235" fill="var(--land)"/>
+<rect x="0" y="235" width="330" height="65" fill="var(--riv)"/>
+<rect x="330" y="235" width="270" height="65" fill="var(--earth)"/>
+<g fill="var(--cloud)"><ellipse cx="300" cy="72" rx="48" ry="22"/><ellipse cx="335" cy="60" rx="36" ry="24"/><ellipse cx="268" cy="66" rx="30" ry="18"/></g>
+<g id="arr"></g>
+</svg>
+</div>
+<div class="bar" aria-hidden="true"><i id="pg"></i></div>
+<section class="card" id="slide" aria-live="polite"></section>
+<div class="nav"><button id="back">Atrás</button><button id="next" class="main">Siguiente</button></div>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+function arrow(x1,y1,x2,y2,col){const a=Math.atan2(y2-y1,x2-x1),h=13,ex=x2-8*Math.cos(a),ey=y2-8*Math.sin(a),p=d=>(x2-h*Math.cos(a+d)).toFixed(1)+","+(y2-h*Math.sin(a+d)).toFixed(1);
+return `<line x1="${x1}" y1="${y1}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="${col}"/><polygon points="${x2},${y2} ${p(-.5)} ${p(.5)}" fill="${col}"/>`}
+const T=(x,y,t,halo)=>`<text class="lbl" x="${x}" y="${y}" fill="#fff" style="stroke:${halo}">${t}</text>`;
+$("#arr").innerHTML=
+`<g class="st ev">${[110,170,230].map((x,i)=>arrow(x,226,x,150-i*10,"#E8833A")).join("")}${T(20,118,"Evaporación","#8A4A17")}</g>`+
+`<g class="st co">${arrow(232,128,262,92,"#8E7CF0")}${T(215,28,"Condensación","#4B3FA8")}</g>`+
+`<g class="st pr">${[300,332,362].map((x,i)=>arrow(x,104+i*4,x,196+i*3,"var(--rain)")).join("")}${T(388,76,"Precipitación","#12408A")}</g>`+
+`<g class="st es">${arrow(425,150,348,230,"#fff")}${T(445,205,"Escorrentía","var(--land)")}</g>`+
+`<g class="st in">${[470,520].map(x=>arrow(x,246,x,288,"#fff")).join("")}${T(340,270,"Infiltración","var(--earth)")}</g>`;
+
+const S=[
+{s:"all",h:"¡Hola, viajero!",p:["Soy una gota de agua y hoy te llevo de paseo. Vamos a descubrir cómo el agua da la vuelta al mundo una y otra vez, sin parar."],t:"Toca “Siguiente” para empezar el viaje."},
+{s:"all",h:"El agua cambia de forma",p:["El agua puede ser <b>líquida</b>, como en el río; <b>sólida</b>, como el hielo; o <b>gas</b>, como el vapor que no vemos.","El calor del Sol hace que el agua cambie de estado. Ese cambio es el motor de todo el ciclo."],t:"¿Dónde has visto agua líquida, sólida y gas en tu comunidad?"},
+{s:"ev",h:"Etapa 1: Evaporación",p:["El Sol calienta el agua de los ríos, lagos y mares. Una parte se convierte en <b>vapor de agua</b>, que sube por el aire y no se puede ver.","Las plantas también sueltan vapor por sus hojas."],t:"¿Por qué la ropa mojada se seca cuando la ponemos al sol?"},
+{s:"co",h:"Etapa 2: Condensación",p:["Arriba, en el cielo, hace frío. El vapor se enfría y se vuelve otra vez agua líquida, en gotitas muy pequeñas.","Millones de gotitas juntas forman las <b>nubes</b>."],t:"¿Por qué un vaso con agua fría se moja por fuera?"},
+{s:"pr",h:"Etapa 3: Precipitación",p:["Cuando las gotitas de la nube se juntan y pesan demasiado, caen como <b>lluvia</b>.","Si hace mucho frío, pueden caer como granizo o nieve."],t:"¿Qué cambia en el río y en el monte cuando llueve mucho?"},
+{s:"es",h:"Etapa 4: Escorrentía",p:["Parte del agua de lluvia corre sobre el suelo, baja por las pendientes y llega a quebradas y ríos.","Allí el viaje comienza otra vez."],t:"¿Hacia dónde corre el agua cuando llueve cerca de tu casa?"},
+{s:"in",h:"Etapa 5: Infiltración",p:["Otra parte del agua entra en el suelo y se guarda bajo tierra: es el <b>agua subterránea</b>.","Las raíces de las plantas la toman, y los pozos y manantiales la sacan."],t:"¿Por qué el suelo con plantas guarda más agua que el suelo desnudo?"},
+{s:"all",h:"Cuidemos el agua",p:["El ciclo nunca se detiene, pero el agua limpia que podemos usar es limitada. Tú puedes ayudar:","<ul class='tips'><li>Cierra el caño mientras te cepillas los dientes.</li><li>No botes basura al río ni a las quebradas.</li><li>Reutiliza el agua cuando puedas.</li><li>Avisa si ves una fuga.</li></ul>"],t:"Elige un compromiso y cuéntaselo a tu familia."},
+{quiz:1}];
+const Q=[
+{q:"¿Qué hace que el agua de los ríos se evapore?",o:["El calor del Sol","El viento frío","La luna"],a:0,e:"El calor del Sol convierte el agua líquida en vapor."},
+{q:"El vapor sube, se enfría y forma gotitas. ¿Cómo se llama esta etapa?",o:["Infiltración","Condensación","Escorrentía"],a:1,e:"En la condensación el vapor se vuelve líquido y forma las nubes."},
+{q:"El agua que cae de las nubes como lluvia, granizo o nieve es la…",o:["Precipitación","Evaporación","Condensación"],a:0,e:"Precipitación es el agua que cae desde las nubes."},
+{q:"¿Qué le pasa al agua que entra en el suelo?",o:["Vuelve a las nubes de inmediato","Se guarda como agua subterránea","Se convierte en hielo"],a:1,e:"Es la infiltración: el agua queda bajo tierra y las plantas y pozos la aprovechan."},
+{seq:["Evaporación","Condensación","Precipitación","Escorrentía"],q:"Ordena las etapas del ciclo, desde que el Sol calienta el agua. Toca una por una."}];
+let i=0,qi=0,score=0,pick=[],done=false;
+const slide=$("#slide"),back=$("#back"),next=$("#next"),sc=$("#scene");
+function go(n){i=Math.max(0,Math.min(S.length-1,n));render()}
+function render(){const d=S[i];$("#pg").style.width=(i/(S.length-1)*100)+"%";back.disabled=i===0;
+ if(d.quiz){sc.dataset.s="all";next.style.display="none";return quiz()}
+ next.style.display="";next.textContent=i===S.length-2?"Ir al juego":"Siguiente";sc.dataset.s=d.s;
+ slide.innerHTML=`<h2>${d.h}</h2>${d.p.map(x=>x.startsWith("<ul")?x:`<p>${x}</p>`).join("")}<div class="think">Para pensar: ${d.t}</div>`}
+function quiz(){if(qi>=Q.length){const m=score>=4?"¡Excelente! Ya eres experto del ciclo del agua.":score>=3?"¡Muy bien! Repasa una vez más las etapas.":"Buen intento. Vuelve a ver las etapas y juega otra vez.";
+ slide.innerHTML=`<h2>Resultado</h2><div class="score">${score} de ${Q.length}</div><p>${m}</p><button class="main" id="again">Jugar otra vez</button>`;
+ $("#again").onclick=()=>{qi=0;score=0;pick=[];quiz()};return}
+ const q=Q[qi];done=false;
+ if(q.seq){const mix=[q.seq[2],q.seq[0],q.seq[3],q.seq[1]];pick=[];
+  slide.innerHTML=`<h2>Juego ${qi+1} de ${Q.length}</h2><p>${q.q}</p><div class="picked" id="pk">Tu orden: (aún vacío)</div><div class="seq" id="ch">${mix.map(x=>`<button class="chip">${x}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
+  document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{b.disabled=true;pick.push(b.textContent);$("#pk").textContent="Tu orden: "+pick.join(", ");
+   if(pick.length===q.seq.length){const ok=pick.join()===q.seq.join();if(ok)score++;$("#fb").innerHTML=(ok?"✅ ¡Correcto! ":"❌ Casi. ")+"El orden es: "+q.seq.join(", ")+".";$("#fb").style.color=ok?"var(--ok)":"var(--bad)";fin()}});return}
+ slide.innerHTML=`<h2>Juego ${qi+1} de ${Q.length}</h2><p>${q.q}</p><div class="opts">${q.o.map((o,k)=>`<button data-k="${k}">${o}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
+ document.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{if(done)return;done=true;const k=+b.dataset.k,ok=k===q.a;if(ok)score++;
+  b.classList.add(ok?"ok":"bad");if(!ok)document.querySelector(`.opts button[data-k="${q.a}"]`).classList.add("ok");
+  $("#fb").textContent=(ok?"¡Correcto! ":"Casi. ")+q.e;fin()})}
+function fin(){const b=document.createElement("button");b.className="main";b.textContent=qi===Q.length-1?"Ver resultado":"Siguiente pregunta";b.onclick=()=>{qi++;quiz()};slide.appendChild(b)}
+back.onclick=()=>{if(S[i].quiz){qi=0;score=0}go(i-1)};next.onclick=()=>go(i+1);
+document.addEventListener("keydown",e=>{if(S[i].quiz)return;if(e.key==="ArrowRight")go(i+1);if(e.key==="ArrowLeft")go(i-1)});
+render();
+</script>
+</body>
+</html>
